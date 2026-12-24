@@ -65,9 +65,30 @@ def select_number(deck: list[list[list[int]]]) -> int:
             print("\nThat is not a number")
 
 
+def cards_with_number(deck: list[list[list[int]]], player_card: int) -> list[bool]:
+    has_number = []
+    for index, card in enumerate(deck):
+        if index == player_card:
+            has_number.append(True)
+            continue
+        for row in card:
+            print(row)
+        while True:
+            num_in_card = input("\nIs your number on this card? (Y/N): ").lower()
+            if num_in_card in ["y", "yes"]:
+                has_number.append(True)
+                break
+            elif num_in_card in ["n", "no"]:
+                has_number.append(False)
+                break
+            else:
+                continue
+    return has_number
+
+
 def main():
     player_chose_card = select_number(DECK)
-    print(player_chose_card)
+    has_number = cards_with_number(DECK, player_chose_card)
 
 
 if __name__ == "__main__":
