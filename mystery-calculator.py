@@ -86,9 +86,18 @@ def cards_with_number(deck: list[list[list[int]]], player_card: int) -> list[boo
     return has_number
 
 
+def calculate_number(deck: list[list[list[int]]], has_number: list[bool]) -> int:
+    mystery_number = 0
+    for index, card in enumerate(deck):
+        if has_number[index]:
+            mystery_number += card[0][0]
+    return mystery_number
+
+
 def main():
     player_chose_card = select_number(DECK)
     has_number = cards_with_number(DECK, player_chose_card)
+    print(f"\nYour number is: {calculate_number(DECK, has_number)}")
 
 
 if __name__ == "__main__":
