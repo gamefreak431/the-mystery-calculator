@@ -43,7 +43,7 @@ CARD_5 = [
 DECK = [CARD_0, CARD_1, CARD_2, CARD_3, CARD_4, CARD_5]
 
 
-def select_number(deck: list[list[list[int]]]) -> int:
+def select_number(deck: list[list[list[int]]]) -> None:
     card_num = 1
     print("Select one number from any one card")
     for card in deck:
@@ -53,24 +53,16 @@ def select_number(deck: list[list[list[int]]]) -> int:
         card_num += 1
 
     while True:
-        try:
-            player_card = int(
-                input("\nPlease Enter the number of the card your number is on: ")
-            )
-            if player_card not in range(1, 7):
-                print("\nSelect a card between one and six")
-                continue
-            return player_card - 1
-        except ValueError:
-            print("\nThat is not a number")
-
-
-def cards_with_number(deck: list[list[list[int]]], player_card: int) -> list[bool]:
-    has_number = []
-    for index, card in enumerate(deck):
-        if index == player_card:
-            has_number.append(True)
+        card_selected = input("\nWhen you have slected a number, press Y: ").lower()
+        if card_selected in ["y", "yes"]:
+            break
+        else:
             continue
+
+
+def cards_with_number(deck: list[list[list[int]]]) -> list[bool]:
+    has_number = []
+    for card in deck:
         for row in card:
             print(row)
         while True:
@@ -95,8 +87,8 @@ def calculate_number(deck: list[list[list[int]]], has_number: list[bool]) -> int
 
 
 def main():
-    player_chose_card = select_number(DECK)
-    has_number = cards_with_number(DECK, player_chose_card)
+    select_number(DECK)
+    has_number = cards_with_number(DECK)
     print(f"\nYour number is: {calculate_number(DECK, has_number)}")
 
 
