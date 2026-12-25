@@ -1,3 +1,5 @@
+from itertools import chain
+
 CARD_0 = [
     [1, 3, 5, 7, 9, 11, 13, 15],
     [17, 19, 21, 23, 25, 27, 29, 31],
@@ -42,16 +44,13 @@ CARD_5 = [
 
 DECK = [CARD_0, CARD_1, CARD_2, CARD_3, CARD_4, CARD_5]
 
+NUMBER_SET = list(set(chain.from_iterable(chain.from_iterable(DECK))))
+
 
 def select_number(deck: list[list[list[int]]]) -> None:
-    card_num = 1
-    print("Select one number from any one card")
-    for card in deck:
-        print(f"\nCard: {card_num}")
-        for row in card:
-            print(row)
-        card_num += 1
-
+    print("Pick a number from the below list")
+    for num in range(0, len(NUMBER_SET), 8):
+        print(*NUMBER_SET[num : num + 8])
     while True:
         card_selected = input("\nWhen you have slected a number, press Y: ").lower()
         if card_selected in ["y", "yes"]:
